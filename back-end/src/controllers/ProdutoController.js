@@ -28,17 +28,20 @@ class ProdutoController {
     }
 
     async cadastrar(req, res) {
-        try {
-            const resultado = await ProdutoService.cadastrarProduto(req.body);
-            res.status(201).json(resultado);
-        } catch (erro) {
-            res.status(erro.status || 500).json({
-                sucesso: false,
-                mensagem: erro.mensagem || "Erro interno do servidor",
-                erro: erro.stack || erro
-            });
-        }
+    try {
+        const dados = {
+            ...req.body,
+            imagem: req.file ? req.file.filename : null
+        };
+        const resultado = await ProdutoService.cadastrarProduto(dados);
+        res.status(201).json(resultado);
+    } catch (erro) {
+        res.status(erro.status || 500).json({
+            sucesso: false,
+            mensagem: erro.mensagem || "Erro interno do servidor",
+        });
     }
+}
 
     async atualizar(req, res) {
         try {

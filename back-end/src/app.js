@@ -10,4 +10,6 @@ app.use(express.json());
 // Registro de todas as rotas da API centralizadas
 app.use('/', routes);
 
+app.use('/uploads', express.static('uploads'));
+
 module.exports = app;
